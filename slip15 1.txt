@@ -1,0 +1,42 @@
+Slip no-15
+Q1) Accept the names of two files and copy the contents of the first to the second. First file
+having Book name and Author name in file.
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+public class FileCopyExample {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+// Accept the names of the two files
+System.out.print("Enter the name of the source file (with .txt
+extension): ");
+String sourceFileName = scanner.nextLine();
+System.out.print("Enter the name of the destination file (with
+.txt extension): ");
+String destinationFileName = scanner.nextLine();
+copyFileContents(sourceFileName, destinationFileName);
+scanner.close();
+}
+private static void copyFileContents(String sourceFileName, String
+destinationFileName) {
+try (BufferedReader reader = new BufferedReader(new
+FileReader(sourceFileName));
+BufferedWriter writer = new BufferedWriter(new
+FileWriter(destinationFileName))) {
+String line;
+// Read from the source file and write to the destination file
+while ((line = reader.readLine()) != null) {
+writer.write(line);
+writer.newLine(); // Write a new line after each line
+}
+System.out.println("Contents copied successfully from " +
+sourceFileName + " to " + destinationFileName);
+} catch (IOException e) {
+System.out.println("An error occurred while copying the file:
+" + e.getMessage());
+}
+}
+}
